@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>BioLab - Lab Maya Biodiesel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{if(sessionStorage.getItem("labUser"))document.documentElement.classList.add("authed")}catch(e){}</script>
+</head>
+<body>
+<div class="login-page" id="loginPage"><div class="login-card">
+<a class="brand" href="#home"><span class="brand-mark">B</span><span>bio<span style="color:#d5a92e">lab</span><small>VIRTUAL LABORATORY</small></span></a>
+<h1>Masuk ke Lab</h1><p>Selamat datang di laboratorium virtual biodiesel</p>
+<label>👤 USERNAME<input id="username" autocomplete="username" placeholder="Nama kamu"></label>
+<label>🔒 PASSWORD<input id="password" type="password" autocomplete="current-password" placeholder="Password bebas"></label>
+<div class="login-error hidden" id="loginError"></div>
+<button class="btn btn-primary btn-wide" id="loginBtn">Masuk ke Lab 🚀</button>
+<div class="login-mini">✳ Masukkan username dan password bebas untuk masuk.</div>
+</div></div>
+<div class="top-strip">✦ VIRTUAL SCIENCE EXPERIENCE • BELAJAR SAMBIL BEREKSPERIMEN ✦</div>
+<header class="site-header">
+<a class="brand" href="#home"><span class="brand-mark">B</span><span>bio<span style="color:#d5a92e">lab</span><small>VIRTUAL LABORATORY</small></span></a>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav id="mainNav"><a class="nav-link active" href="#home" data-pg="0">Beranda</a><a class="nav-link" href="#pengertian" data-pg="1">Kenali Biodiesel</a><a class="nav-link" href="#k3" data-pg="2">Persiapan APD</a><a class="nav-link" href="#simulasi" data-pg="3">Simulasi</a><a class="nav-link" href="#uji" data-pg="4">Uji Lab</a><a class="nav-link" href="#manfaat" data-pg="5">Manfaat &amp; Kuis</a></nav>
+<div class="hdr-right"><span class="greet" id="navGreeting"></span><div class="music-box"><button id="musicBtn" aria-label="Putar musik">🎵</button><span id="musicLabel">Musik</span><input type="range" id="musicVol" min="0" max="100" value="40" aria-label="Volume musik"></div><a class="header-cta" href="#k3">Mulai Lab ↗</a><button class="logout-btn" id="logoutBtn">Keluar</button></div>
+</header>
+<main>
+<section class="sec sec-home" id="home"><div class="hero section-wrap">
+<div><div class="eyebrow">YOUR LITTLE VIRTUAL LAB</div><h1>Explore Experiment<br><em>Discover</em></h1><p class="hero-lead">Selamat datang di lab biodiesel virtual! Kenali alat, pakai APD blocky, dan ikuti 7 tahap pembuatan biodiesel skala laboratorium lewat simulasi interaktif.</p><div style="display:flex;gap:14px;margin-top:22px;flex-wrap:wrap"><a class="btn btn-primary" href="#pengertian">Mulai belajar →</a><a class="btn btn-outline" href="#k3">Langsung ke Persiapan APD ↗</a></div>
+<div class="hero-stats"><div><b>7</b><span>TAHAP</span></div><div><b>16</b><span>ALAT &amp; BAHAN</span></div><div><b>5</b><span>SOAL KUIS</span></div></div>
+<p style="font-size:11px;color:#9a9f8b;margin-top:18px">✳ Interaktif &nbsp; ✳ Edukatif &nbsp; ✳ Virtual &amp; aman</p></div>
+<div class="hero-art"><div class="orb o1"></div><div class="orb o2"></div><div id="heroBubbles"></div>
+<div class="hero-title"><p>7 TAHAP BIODIESEL</p><span>Persiapan sampai Pengeringan Vakum</span></div>
+<svg class="hero-svg" overflow="hidden" viewBox="0 0 500 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi corong pisah, gelas beaker, labu Erlenmeyer, dan kacamata pelindung">
+<defs>
+<linearGradient id="hGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".65"/></linearGradient>
+<linearGradient id="hOil" x1="0" x2="1"><stop offset="0" stop-color="#e3b940"/><stop offset=".5" stop-color="#f7de80"/><stop offset="1" stop-color="#e0b445"/></linearGradient>
+<linearGradient id="hGly" x1="0" x2="1"><stop offset="0" stop-color="#7a4b2a"/><stop offset=".5" stop-color="#9a6439"/><stop offset="1" stop-color="#7a4b2a"/></linearGradient>
+<linearGradient id="hGreen" x1="0" x2="1"><stop offset="0" stop-color="#9fcf6d"/><stop offset=".5" stop-color="#c4e58a"/><stop offset="1" stop-color="#8fc060"/></linearGradient>
+<radialGradient id="hGlow"><stop offset="0" stop-color="#ff8a3c" stop-opacity=".65"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient>
+<clipPath id="hBk"><path d="M205 258V352Q205 366 219 366H281Q295 366 295 352V258Z"/></clipPath>
+<clipPath id="hFl"><path d="M96 278H124V312L160 358Q166 380 146 380H74Q54 380 60 358L96 312Z"/></clipPath>
+<clipPath id="hFn"><path d="M242 84H258V102C300 116 304 166 272 196L258 218V236H242V218L228 196C196 166 200 116 242 102Z"/></clipPath>
+</defs>
+<g transform="translate(0,24)">
+<rect x="-300" y="380" width="1100" height="120" fill="#d9cfae"/><rect x="-300" y="380" width="1100" height="5" fill="#c7bb92"/>
+<ellipse cx="110" cy="382" rx="58" ry="5" fill="#8a7a4a" opacity=".2"/><ellipse cx="420" cy="382" rx="52" ry="5" fill="#8a7a4a" opacity=".2"/>
+<!-- statif + corong pisah -->
+<rect x="318" y="372" width="58" height="8" rx="4" fill="#5d6a5c"/><rect x="343" y="110" width="6" height="266" rx="3" fill="#7d8a7a"/>
+<rect x="296" y="148" width="50" height="5" rx="2.5" fill="#7d8a7a"/><rect x="291" y="141" width="12" height="19" rx="3" fill="#315d45"/>
+<rect x="244" y="74" width="12" height="14" rx="3" fill="#5d6a5c"/>
+<g clip-path="url(#hFn)"><rect x="190" y="130" width="120" height="58" fill="url(#hOil)"><animate attributeName="y" values="130;133;130" dur="3s" repeatCount="indefinite"/></rect><rect x="190" y="186" width="120" height="60" fill="url(#hGly)"/><rect x="190" y="185" width="120" height="3" fill="#5a3519" opacity=".6"/></g>
+<path d="M242 84H258V102C300 116 304 166 272 196L258 218V236H242V218L228 196C196 166 200 116 242 102Z" fill="url(#hGlass)" stroke="#b7cdbd" stroke-width="3" stroke-linejoin="round"/>
+<path d="M220 128C212 142 212 160 222 176" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+<g><animateTransform attributeName="transform" type="rotate" values="0 250 227;0 250 227;90 250 227;90 250 227;0 250 227" keyTimes="0;.35;.45;.6;.7" dur="5s" repeatCount="indefinite"/><rect x="232" y="224" width="36" height="6" rx="3" fill="#315d45"/><circle cx="250" cy="227" r="6" fill="#315d45"/></g>
+<circle cx="250" r="3.2" fill="#e9c85d"><animate attributeName="cy" values="242;304" keyTimes="0;1" dur="1.6s" calcMode="spline" keySplines=".5 0 1 1" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<!-- hot plate + beaker -->
+<ellipse cx="250" cy="384" rx="86" ry="14" fill="url(#hGlow)"><animate attributeName="opacity" values=".35;1;.35" dur="2.4s" repeatCount="indefinite"/></ellipse>
+<rect x="190" y="366" width="120" height="14" rx="5" fill="#5d6a5c"/><rect x="190" y="366" width="120" height="4" rx="2" fill="#c75b2a"><animate attributeName="fill" values="#c75b2a;#ef8a45;#c75b2a" dur="2.4s" repeatCount="indefinite"/></rect><circle cx="294" cy="375" r="3" fill="#efcf67"/>
+<g clip-path="url(#hBk)"><path d="M190 308q12-7 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0V370H190Z" fill="url(#hOil)"><animateTransform attributeName="transform" type="translate" values="0 0;-48 0" dur="3s" repeatCount="indefinite"/></path>
+<circle cx="226" r="3" fill="#fff" opacity="0"><animate attributeName="cy" values="360;316" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2.2s" repeatCount="indefinite"/></circle>
+<circle cx="252" r="2.4" fill="#fff" opacity="0"><animate attributeName="cy" values="360;316" dur="1.8s" begin="-.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="1.8s" begin="-.7s" repeatCount="indefinite"/></circle>
+<circle cx="274" r="3.4" fill="#fff" opacity="0"><animate attributeName="cy" values="360;316" dur="2.6s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2.6s" begin="-1.3s" repeatCount="indefinite"/></circle></g>
+<path d="M205 258V352Q205 366 219 366H281Q295 366 295 352V258" fill="url(#hGlass)" stroke="#b7cdbd" stroke-width="4" stroke-linejoin="round"/>
+<path d="M205 290h12M205 312h8M205 334h12" stroke="#fff" stroke-width="2.5" opacity=".9"/><rect x="214" y="266" width="4" height="70" rx="2" fill="#fff" opacity=".6"/>
+<!-- Erlenmeyer -->
+<g clip-path="url(#hFl)"><path d="M40 348q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V384H40Z" fill="url(#hGreen)"><animateTransform attributeName="transform" type="translate" values="0 0;-40 0" dur="2.6s" repeatCount="indefinite"/></path>
+<circle cx="96" r="2.6" fill="#fff" opacity="0"><animate attributeName="cy" values="374;350" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2s" repeatCount="indefinite"/></circle>
+<circle cx="120" r="3" fill="#fff" opacity="0"><animate attributeName="cy" values="374;350" dur="2.4s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2.4s" begin="-1s" repeatCount="indefinite"/></circle></g>
+<path d="M96 278H124V312L160 358Q166 380 146 380H74Q54 380 60 358L96 312Z" fill="url(#hGlass)" stroke="#b7cdbd" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="92" y="272" width="36" height="7" rx="3.5" fill="#fff" stroke="#b7cdbd" stroke-width="2"/><path d="M101 284v24" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+<!-- kacamata pelindung -->
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.5s" repeatCount="indefinite"/>
+<path d="M376 362C362 360 354 368 357 376M464 362C478 360 486 368 483 376" stroke="#2f3b34" stroke-width="7" fill="none" stroke-linecap="round"/>
+<rect x="374" y="346" width="44" height="30" rx="13" fill="#bfe3e8" stroke="#2b2b2b" stroke-width="4"/><rect x="422" y="346" width="44" height="30" rx="13" fill="#bfe3e8" stroke="#2b2b2b" stroke-width="4"/>
+<rect x="414" y="355" width="12" height="7" rx="3" fill="#2b2b2b"/><path d="M383 354l10-3M431 354l10-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></g>
+</g></svg>
+<div class="float-chip c1"><svg class="chip-ico" viewBox="0 0 16 16"><rect x="1" y="5" width="6" height="6" rx="2.5" fill="#bfe3e8" stroke="#2b2b2b"/><rect x="9" y="5" width="6" height="6" rx="2.5" fill="#bfe3e8" stroke="#2b2b2b"/><path d="M7 8h2" stroke="#2b2b2b"/></svg>K3 dulu</div><div class="float-chip c2"><svg class="chip-ico" viewBox="0 0 16 16"><rect x="6.5" y="1.5" width="3" height="9" rx="1.5" fill="#fff" stroke="#c0463a"/><circle cx="8" cy="12" r="3" fill="#e0584a"/></svg>±60°C</div><div class="float-chip c3"><svg class="chip-ico" viewBox="0 0 16 16"><path d="M8 1.5C8 1.5 3.5 7 3.5 10a4.5 4.5 0 0 0 9 0C12.5 7 8 1.5 8 1.5Z" fill="#e9c85d" stroke="#b8902a"/></svg>Minyak</div><div class="float-chip c4"><svg class="chip-ico" viewBox="0 0 16 16"><path d="M6 1.5h4M7 1.5v4.5L2.5 13.2Q2 14.5 3.5 14.5h9q1.5 0 1-1.3L9 6V1.5" fill="#c4e58a" stroke="#315d45" stroke-linejoin="round"/></svg>Transesterifikasi</div></div>
+</div></section>
+
+<section class="sec sec-pengertian" id="pengertian"><div class="section-wrap section-pad">
+<div class="section-heading"><div><div class="eyebrow">01 - WHAT IS BIODIESEL</div><h2>Apa itu <em>biodiesel?</em></h2></div><p>Kenali dulu bahan bakar yang akan kamu buat di lab virtual ini.</p></div>
+<div class="def-layout">
+<div class="def-card">
+<div><span class="def-emoji">🌿</span><h3>Pengertian biodiesel</h3><p><b>Biodiesel</b> adalah bahan bakar nabati berupa <b>metil ester asam lemak</b>. Biodiesel dibuat dari minyak (nabati atau lemak) yang direaksikan dengan metanol dan katalis basa seperti KOH lewat reaksi <b>transesterifikasi</b>. Dari reaksi ini juga dihasilkan <b>gliserol</b> sebagai produk samping. Biodiesel dapat dipakai sebagai bahan bakar mesin diesel, murni maupun dicampur solar.</p></div>
+<div class="def-eq">
+<div class="eq-box"><span>🛢️</span><b>Minyak</b><small>trigliserida</small></div><div class="eq-op">+</div>
+<div class="eq-box"><span>🧴</span><b>Metanol</b><small>alkohol</small></div><div class="eq-op">→</div>
+<div class="eq-box out"><span>🌿</span><b>Biodiesel</b><small>metil ester</small></div><div class="eq-op">+</div>
+<div class="eq-box out"><span>🍯</span><b>Gliserol</b><small>produk samping</small></div>
+<div class="eq-cat" style="width:100%">Katalis KOH · reaksi pada suhu sekitar 60°C</div>
+</div>
+</div>
+<div class="def-points">
+<div class="def-point"><small>01 / BAHAN</small><h4>Berasal dari minyak</h4><p>Bahan bakunya minyak yang mengandung trigliserida, diukur dulu volumenya sebelum diproses.</p></div>
+<div class="def-point"><small>02 / PROSES</small><h4>Transesterifikasi</h4><p>Pada praktik ini reaksi dilakukan dua tahap untuk mendapatkan rendemen biodiesel yang lebih banyak.</p></div>
+<div class="def-point"><small>03 / HASIL</small><h4>Dicuci lalu dikeringkan</h4><p>Setelah gliserol dipisahkan, biodiesel dicuci sampai pH 7 lalu dikeringkan dengan vakum sampai jernih.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec sec-alat" id="alat"><div class="section-wrap section-pad">
+<div class="section-heading"><div><div class="eyebrow">02 - GET TO KNOW YOUR TOOLS</div><h2>Kenalan dengan <em>alat &amp; bahan</em></h2></div><p>Klik kartu untuk melihat fungsi dan catatan keselamatan.</p></div>
+<div class="tab-row"><button class="chip active" data-catalog="alat">⚗️ Alat laboratorium</button><button class="chip" data-catalog="bahan">🧪 Bahan pembelajaran</button></div>
+<div class="catalog-grid" id="catalogGrid"></div>
+</div></section>
+
+<section class="safety-section sec sec-k3 section-pad" id="k3">
+<div class="section-wrap">
+<div class="section-heading"><div><div class="eyebrow">03 - SAFETY FIRST</div><h2>Siapkan diri sebelum<br><em>masuk laboratorium</em></h2></div><p>Avatar blocky full body ini akan memakai APD satu per satu. Lengkapi 5/5 untuk membuka simulasi.</p></div>
+<div class="safety-layout">
+<div class="character-card">
+<div class="character-top"><span>AVATAR LAB - BLOCKY STYLE</span><span>● FULL BODY</span></div>
+<div class="avatar-stage">
+<div class="avatar-shadow"></div>
+<div class="avatar-3d" id="avatar">
+<div class="ppe-vent" id="wornVent"></div>
+<div class="block-hair"></div>
+<div class="block-head"><i class="eye eye-l"></i><i class="eye eye-r"></i><i class="blush blush-l"></i><i class="blush blush-r"></i><i class="smile"></i></div>
+<div class="block-neck"></div>
+<div class="block-torso"></div><div class="block-shirt"></div>
+<div class="block-arm arm-l"></div><div class="block-arm arm-r"></div>
+<div class="block-hand hand-l"></div><div class="block-hand hand-r"></div>
+<div class="block-leg leg-l"></div><div class="block-leg leg-r"></div>
+<div class="block-shoe shoe-l"></div><div class="block-shoe shoe-r"></div>
+<div class="ppe-goggles" id="wornGoggles"><i></i><i></i></div><div class="ppe-gloves" id="wornGloves"><i></i><i></i></div><div class="ppe-coat" id="wornCoat"><i></i><b></b></div>
+</div>
+<div class="avatar-speech" id="avatarSpeech">Hai! Aku avatar blocky. Yuk lengkapi APD-ku!</div>
+</div>
+<div class="character-foot">✳ Klik perlengkapan di samping. Avatar tetap full body dari kepala sampai sepatu.</div>
+</div>
+<div class="ppe-panel">
+<div class="ppe-panel-head"><div><h3>Perlengkapan APD</h3><p>Klik untuk pasang / lepas.</p></div><span class="ppe-count" id="ppeCount">0/5</span></div>
+<div class="ppe-items">
+<button class="ppe-item" data-ppe="coat"><span class="ppe-emoji">🥼</span><span><b>Jas laboratorium</b><small>Melindungi kulit dan pakaian.</small></span><span class="equip-state">＋</span></button>
+<button class="ppe-item" data-ppe="gloves"><span class="ppe-emoji">🧤</span><span><b>Sarung tangan kimia</b><small>Melindungi tangan dari bahan korosif.</small></span><span class="equip-state">＋</span></button>
+<button class="ppe-item" data-ppe="goggles"><span class="ppe-emoji">🥽</span><span><b>Kacamata pelindung</b><small>Melindungi mata dari percikan.</small></span><span class="equip-state">＋</span></button>
+<button class="ppe-item" data-ppe="shoes"><span class="ppe-emoji">👟</span><span><b>Sepatu tertutup</b><small>Melindungi kaki, wajib di lab.</small></span><span class="equip-state">＋</span></button>
+<button class="ppe-item" data-ppe="vent"><span class="ppe-emoji">🌬️</span><span><b>Kontrol paparan uap</b><small>Lemari asam / ventilasi.</small></span><span class="equip-state">＋</span></button>
+</div>
+<div class="safety-warning"><b>⚠️ Ingat!</b><p>Metanol beracun dan mudah terbakar, KOH korosif. Ini hanya simulasi virtual, jangan coba sendiri.</p></div>
+<div><div style="display:flex;justify-content:space-between;font-size:9px"><b>Persiapan keselamatan</b><span id="safetyPercent">0%</span></div><div class="progress-track" style="margin-top:6px"><div id="safetyBar"></div></div></div>
+<button class="btn btn-primary btn-wide" id="safetyComplete" disabled style="margin-top:12px">Lengkapi APD untuk membuka simulasi →</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-simulasi" id="simulasi"><div class="section-wrap section-pad">
+<div class="section-heading"><div><div class="eyebrow">04 - VIRTUAL EXPERIMENT</div><h2>Masuk ke <em>simulasi 7 tahap</em></h2></div><p>Tujuan: menjelaskan cara pembuatan biodiesel skala laboratorium. Ikuti urutan yang benar, dari persiapan sampai pengeringan vakum.</p></div>
+<div class="sim-lock" id="simLock"><span style="font-size:22px">🔒</span><div><b>Laboratorium masih terkunci</b><p style="font-size:11px;color:#8c9484;margin:2px 0">Selesaikan K3 dulu.</p></div><a class="btn btn-outline" href="#k3">Ke K3</a></div>
+<div class="sim-workspace is-locked" id="simWorkspace">
+<div class="sim-main">
+<div class="sim-toolbar"><div>● VIRTUAL LAB IN SESSION</div><span>7 STAGES · SAFE DATA</span></div>
+<div class="sim-scene"><div class="scene-beaker"><div class="scene-liquid" id="sceneLiquid"></div></div><div class="scene-label" id="sceneLabel">TAHAP 1 - PERSIAPAN</div><div class="scene-tag">✳ 7 TAHAP</div></div>
+<div class="sim-bottom"><div><small>TAHAP PEMBELAJARAN</small><b id="simStageName">1. Persiapan Alat &amp; Rangkaian</b></div><div class="sim-controls"><button class="icon-btn" id="simReset">↺</button><button class="btn btn-primary" id="simNext">Mulai →</button></div></div>
+<div id="simDetail" class="stage-detail" style="margin:0 18px 18px"></div>
+</div>
+<aside class="sim-side">
+<div class="side-title"><span>YOUR PROGRESS</span><b id="simPercent">0%</b></div>
+<div class="progress-track" style="margin-top:8px"><div id="simBar"></div></div>
+<div class="stage-list" id="stageList"></div>
+<div class="stage-detail"><b>💡 Transesterifikasi 2 tahap:</b><br>Dilakukan untuk mendapatkan rendemen biodiesel yang lebih banyak. Tahap 1 memakai 80% dari total metanol dan katalis KOH (sama seperti metode satu tahap), sisanya 20% dipakai pada tahap 2.</div>
+</aside>
+</div>
+</div></section>
+
+<section class="test-section sec sec-uji section-pad" id="uji">
+<div class="section-wrap">
+<div class="section-heading"><div><div class="eyebrow">05 - OBSERVE &amp; LEARN</div><h2>Uji lab <em>interaktif</em></h2></div><p>Praktikum virtual 6 tahap: masukkan bahan, panaskan, pisahkan gliserol, cuci, lalu keringkan. Harus urut, tidak bisa loncat.</p></div>
+<div class="test-progress-card">
+<div style="display:flex;justify-content:space-between"><div><b>📊 Progress Uji Lab</b><br><small style="color:#8c9686">Ikuti 6 tahap berurutan</small></div><strong id="testPercent" style="font-size:20px;color:#315d45">0%</strong></div>
+<div class="dual-progress"><div><span>Tahap 1 - 3</span><div class="progress-track"><div id="testBar1"></div></div></div><div><span>Tahap 4 - 6</span><div class="progress-track"><div id="testBar2"></div></div></div></div>
+<p id="testProgressText" style="font-size:12px;margin-top:10px">Progress Uji Lab: 0% - Belum mulai</p>
+<div class="lab-steps" id="labSteps"></div>
+<p id="lockInfo" style="font-size:11px;background:#fff6dc;border:1px solid #f0e3b7;padding:10px;border-radius:10px;margin:0"></p>
+</div>
+<div class="test-workspace">
+<div class="test-visual-card">
+<div style="display:flex;justify-content:space-between;font-size:8px;font-weight:900;color:#88927f"><span>VIRTUAL GLASSWARE</span><span>6 STAGES</span></div>
+<div class="pour-scene" id="pourScene">
+<div class="pour-caption" id="pourCaption">WADAH PENGAMATAN VIRTUAL</div>
+<div class="stream" id="stream"></div>
+<div class="pour-funnel" id="funnel" title="Corong pisah"><div class="funnel-neck"></div><div class="funnel-bowl"><div class="funnel-liquid" id="funnelLiquid"></div></div><div class="funnel-tap"></div></div>
+<div class="pour-beaker" id="pourBeaker" title="Beaker glass"><div class="pour-liquid" id="pourLiquid"><div class="layer-gly" id="layerGly"></div></div><div class="bubbles" id="bubbles"></div></div>
+<div class="hotplate" id="hotplate"></div>
+<div class="thermo"><span id="thermoText">28°C</span><div class="thermo-fill" id="thermoFill"></div></div>
+</div>
+<div class="observation" id="observation"><span>✳</span><p>Belum ada pengamatan. Mulai dari Tahap 1.</p></div>
+</div>
+<div class="test-action-card">
+<div style="display:flex;justify-content:space-between"><div><span class="eyebrow">SIMULATION STEPS</span><h3 id="testStepTitle" style="font:900 20px Nunito;color:#315d45;margin:6px 0 0"></h3></div><span id="testStepNumber" style="font-size:22px;font-weight:900;color:#d2a932">01</span></div>
+<p id="testStepDesc" style="font-size:12px;color:#7a826f;line-height:1.7"></p>
+<div id="labPanel"></div>
+<button class="btn btn-outline btn-wide" id="testReset" style="margin-top:14px">↻ Ulangi simulasi</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-manfaat" id="manfaat"><div class="section-wrap section-pad">
+<div class="section-heading"><div><div class="eyebrow">06 - A GREENER TOMORROW</div><h2>Energi alternatif,<br><em>peluang yang baik</em></h2></div><p>Biodiesel dari minyak nabati yang dikelola benar bisa jadi bagian dari bauran energi.</p></div>
+<div class="benefit-grid">
+<article class="benefit-card benefit-green"><span style="font-size:28px">🌱</span><br><small style="font-size:8px;letter-spacing:1.4px">01 / LINGKUNGAN</small><h3 style="font:900 24px Nunito">Memanfaatkan sumber terbarukan</h3><p style="font-size:12px">Bahan baku nabati dapat menjadi salah satu sumber energi alternatif.</p></article>
+<article class="benefit-card benefit-yellow"><span style="font-size:28px">♻️</span><br><small style="font-size:8px;letter-spacing:1.4px">02 / LIMBAH</small><h3 style="font:900 24px Nunito">Memberi nilai pada minyak bekas</h3><p style="font-size:12px">Minyak bekas yang dikelola benar berpotensi jadi bahan baku.</p></article>
+<article class="benefit-card benefit-cream"><span style="font-size:28px">⚡</span><br><small style="font-size:8px;letter-spacing:1.4px">03 / ENERGI</small><h3 style="font:900 24px Nunito">Mendukung diversifikasi energi</h3><p style="font-size:12px">Biodiesel bisa jadi bagian dari bauran energi bersama sumber lain.</p></article>
+</div>
+</div></section>
+
+<section class="quiz-section sec sec-kuis section-pad" id="kuis">
+<div class="section-wrap quiz-layout">
+<div class="quiz-copy"><div class="eyebrow" style="color:#efcf67">07 - CHECK YOUR KNOWLEDGE</div><h2>Seberapa kenal kamu dengan <em style="color:#efcf67;font-style:normal">biodiesel?</em></h2><p style="color:#c9d6c5;font-size:13px;max-width:420px">Jawab 5 pertanyaan tentang 7 tahap tadi.</p></div>
+<div class="quiz-card">
+<div style="display:flex;justify-content:space-between;font-size:9px;font-weight:900;color:#8a9b79"><span>QUICK QUIZ</span><span id="quizCounter">01 / 05</span></div>
+<div class="progress-track" style="margin:12px 0"><div id="quizProgress"></div></div>
+<div id="quizContent"><h3 id="quizQuestion" style="font:900 19px Nunito;color:#315d45">Pertanyaan</h3><div class="quiz-options" id="quizOptions"></div><p id="quizFeedback" style="min-height:20px;font-size:11px;color:#5c6b5a"></p><button class="btn btn-primary btn-wide" id="quizNext" disabled>Lanjut →</button></div>
+<div class="quiz-finish hidden" id="quizFinish" style="text-align:center"><div style="font-size:44px">🏆</div><h3 style="font:900 22px Nunito;color:#315d45">Good job!</h3><p id="quizScoreText">Skor kamu: 0/5</p><button class="btn btn-primary" id="quizAgain">Coba lagi ↻</button></div>
+</div>
+</div>
+</section>
+<div class="pager"><div class="pager-in"><button class="btn btn-outline" id="pgBack"></button><div class="pager-dots" id="pgDots"></div><button class="btn btn-primary" id="pgNext"></button></div></div>
+</main>
+<footer class="site-footer"><div class="section-wrap footer-inner"><span style="font-weight:900">bio<b style="color:#efcf67">lab</b></span><span style="font-size:11px">Explore science. Imagine a greener future.</span><a href="#home" style="color:#efcf67;font-size:11px;font-weight:800">Kembali ke atas ↑</a></div><div class="section-wrap footer-bottom"><span>© 2026 BioLab</span><span>Educational simulation · Not a real laboratory procedure</span></div></footer>
+
+<div class="modal-backdrop" id="itemModal"><div class="item-modal"><button class="modal-close" id="modalClose">×</button><div class="modal-visual" id="modalVisual">⚗️</div><div class="modal-content"><span class="eyebrow" id="modalCategory">LAB</span><h3 id="modalTitle">Nama item</h3><p id="modalDescription" style="font-size:12px;color:#7a826f"></p><div class="modal-note" id="modalNote"></div></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
